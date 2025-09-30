@@ -17,7 +17,7 @@ def main():
     Player.containers = (group_drawable,group_updateable)
     Asteroid.containers = (asteroids,group_drawable,group_updateable)
     AsteroidField.containers = (group_updateable)
-    Shot.containers = (shots)
+    Shot.containers = (shots,group_drawable,group_updateable)
     player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
     asteroid_field = AsteroidField()
 
@@ -35,6 +35,10 @@ def main():
             if ast.check_collision(player):
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if ast.check_collision(shot):
+                    ast.kill()
+                    shot.kill()
         for obj in group_drawable:
             obj.draw(screen)
         pygame.display.flip()
