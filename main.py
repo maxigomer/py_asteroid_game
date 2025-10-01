@@ -37,7 +37,7 @@ def main():
                 sys.exit()
             for shot in shots:
                 if ast.check_collision(shot):
-                    ast.kill()
+                    ast.split()
                     shot.kill()
         for obj in group_drawable:
             obj.draw(screen)
